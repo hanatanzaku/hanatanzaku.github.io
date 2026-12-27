@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>花札・花短冊 公式サイト</title>
-<meta name="description" content="3人で遊ぶ花札ゲーム「花短冊（はなたんざく）」の公式サイト。赤短はそろえた瞬間に一発勝ち。ヒロイン・ヒーロー12人と必殺技、CPU戦・鬼札モード・オンライン対戦。基本プレイ無料のAndroidゲーム。">
+<title>花札・花短冊 公式サイト｜3人で遊ぶ花札ゲーム</title>
+<meta name="description" content="3人で遊ぶ花札ゲーム「花短冊（はなたんざく）」の公式サイト。赤短はそろえた瞬間に一発勝ち。12人のキャラクターと必殺技、全国武者修行、オンライン対戦。日本語・英語・韓国語・中国語対応。基本プレイ無料のAndroidゲーム。">
+<meta name="theme-color" content="#24163a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanatanzaku.github.io/">
 <meta property="og:title" content="花札・花短冊 公式サイト">
 <meta property="og:description" content="3人で遊ぶ花札。赤短は、一発勝ち。12人の仲間と必殺技で勝負。">
-<meta property="og:image" content="https://hanatanzaku.github.io/img/logo.webp">
+<meta property="og:image" content="https://hanatanzaku.github.io/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -16,160 +21,187 @@
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg) var(--shippo);color:var(--ink);font:16px/1.8 "Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--gold)}
-img{max-width:100%;display:block}
-h2{font:700 clamp(26px,4vw,38px)/1.2 "Shippori Mincho B1","Noto Serif JP",serif;margin:0 0 8px;color:var(--gold);text-align:center}
-.lead{text-align:center;color:var(--mut);margin:0 auto 28px;max-width:640px}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+ul,ol{list-style:none;margin:0;padding:0}
+h2,h3,.c b{font-family:"Shippori Mincho B1","Noto Serif JP",serif;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,40px);line-height:1.3;margin:0 0 10px;color:var(--gold)}
+p{margin:0}
+.lead{color:var(--mut);max-width:40em;margin-bottom:32px}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.wrap{max-width:1120px;margin:0 auto}
+.light{background:var(--paper) var(--seigaiha);color:#2a1f2e}
+.light h2,.light h3{color:#8e2041}.light .lead{color:#6b5f6e}.light a{color:#8e2041}
+.nav{position:sticky;top:0;z-index:5;background:#24163af2;border-bottom:1px solid #d6ae5844}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:1240px}
+.nav b{font:400 22px "Yuji Syuku",serif;color:var(--gold);margin-right:auto;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.nav a:hover{color:var(--gold)}
+.nav .get{background:var(--red);color:#fff;font-weight:700;padding:5px 16px;border-radius:999px}
+.nav .get:hover{color:#fff;filter:brightness(1.12)}
+@media(max-width:760px){.nav a:not(.get){display:none}}
+.hero{background:var(--shippo),radial-gradient(ellipse at 70% 30%,#5a3480 0,var(--bg) 68%);overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,18px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .txt{align-self:center;padding-bottom:clamp(32px,5vw,64px)}
+.hero .logo{width:min(460px,100%)}
+.hero h1{font:400 clamp(30px,4.4vw,54px)/1.35 "Yuji Syuku",serif;margin:14px 0 12px}
+.hero h1 span{display:inline-block}
+.hero h1 em{font-style:normal;color:#ff8f9d}
+.hero p{color:var(--mut);max-width:32em;margin-bottom:24px}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:13px 32px;border-radius:999px;border:2px solid var(--gold)}
+.cta:hover{filter:brightness(1.12)}
+.free{display:block;font-size:14px;color:var(--mut);margin-top:12px}
+.cast{display:flex;justify-content:center;align-items:flex-end;height:clamp(260px,46vw,600px)}
+.cast img{height:82%;width:auto;max-width:none;margin:0 -5%}
+.cast img:nth-child(2){height:100%;z-index:1}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);text-align:center;gap:0}.hero .txt{padding-bottom:20px}.hero .logo,.hero p{margin-left:auto;margin-right:auto}.cast{height:84vw;max-height:440px}}
+.now{background:#1a0f2c;border-block:1px solid #d6ae5844}
+.now .wrap{padding:22px max(5vw,18px);display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:baseline;max-width:1240px}
+.now b{color:var(--gold);font:700 20px "Shippori Mincho B1","Noto Serif JP",serif}
+@media(max-width:620px){.now .wrap{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-bottom:44px}
+.rules li{border-top:3px solid #8e2041;padding-top:14px}
+.rules h3{font-size:23px;line-height:1.4;margin:0 0 6px}
+.flow{counter-reset:s;display:grid;gap:14px;max-width:760px}
+.flow li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#8e2041;color:#fff;font:700 18px "Shippori Mincho B1",serif}
+.flow b{display:block;font-size:17px}
+@media(max-width:760px){.rules{grid-template-columns:1fr;gap:26px}}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.row+.row{margin-top:clamp(48px,7vw,88px)}
+.row.r{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.row.r>img{order:2}
+.row img{border-radius:10px;width:100%}
+.row h3{font-size:clamp(23px,2.8vw,30px);line-height:1.4;margin:0 0 10px;color:var(--ink)}
+.row p{color:var(--mut)}.row p+p{margin-top:10px}
+@media(max-width:760px){.row,.row.r{grid-template-columns:minmax(0,1fr)}.row.r>img{order:0}}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}
+.modes h3{font-size:21px;margin:0 0 4px}
+@media(max-width:620px){.modes{grid-template-columns:1fr}}
+.grp{font:400 25px "Yuji Syuku",serif;color:var(--gold);margin:32px 0 14px}
+.charas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px}
+@media(max-width:960px){.charas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.charas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.c img{width:100%;aspect-ratio:3/5;object-fit:contain;object-position:bottom;border-radius:10px;background:var(--k,#3d2a5c);padding-top:10px}
+.c-hotaru{--k:#a9506f}.c-rinka{--k:#2c4686}.c-koharu{--k:#a8611c}.c-mahoro{--k:#5c4396}.c-suzume{--k:#2d6b45}.c-iroha{--k:#7d2230}
+.c-go{--k:#8a2f24}.c-senri{--k:#4d6c93}.c-jiun{--k:#8a6a26}.c-leon{--k:#35568a}.c-kagemaru{--k:#40305f}.c-soemon{--k:#2f5a45}
+.c b{display:block;font-size:18px;line-height:1.35;margin-top:10px}
+.c small{display:block;color:var(--mut);font-size:13px;line-height:1.6}
+.c q{display:block;color:var(--pink);font-size:14px;line-height:1.6;margin:4px 0;quotes:"「" "」"}
+.short{width:min(320px,100%);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;margin:0 auto}
+.short iframe{width:100%;height:100%;border:0;display:block}
+.langs{margin-top:14px;font-size:15px;text-align:center}
+.langs a{display:inline-block;margin:0 8px}
+#movie .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){#movie .wrap{grid-template-columns:minmax(0,1fr)}}
+.news li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #d6ae5833;max-width:860px}
+.news time{color:var(--gold);font-weight:700}
+@media(max-width:520px){.news li{grid-template-columns:1fr;gap:2px}}
+.end{text-align:center;background:var(--shippo),radial-gradient(ellipse at 50% 100%,#5a3480 0,var(--bg) 70%)}
+.end p{color:var(--mut);margin-bottom:24px}
+footer{padding:32px max(5vw,18px);text-align:center;color:var(--mut);font-size:14px;border-top:1px solid #d6ae5833}
+footer .links{display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="メニュー"><div class="wrap"><b>花短冊</b><a href="#rule">遊び方</a><a href="#feature">見どころ</a><a href="#chara">キャラクター</a><a href="#news">お知らせ</a><a href="blog/">ブログ</a><a class="get" href="https://play.google.com/store/apps/details?id=com.Hanatanzaku.Hanatanzaku_2_0">無料で遊ぶ</a></div></nav>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:#24163ae6;backdrop-filter:blur(6px);border-bottom:1px solid #d6ae5833}
-nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
-nav b{font-family:"Yuji Syuku",serif;font-weight:400;font-size:22px;color:var(--gold);margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--gold)}
-</style>
-<nav><div class="wrap"><b>花短冊</b><a href="#movie">動画</a><a href="#rule">遊び方</a><a href="#chara">キャラクター</a><a href="#news">お知らせ</a><a href="blog/">ブログ</a></div></nav>
-
-<style>
-.hero{position:relative;background:var(--shippo),radial-gradient(ellipse at 50% 0,#4b2c6e 0,var(--bg) 70%);padding:clamp(28px,5vw,60px) max(5vw,16px) 0;text-align:center;overflow:hidden}
-.hero .logo{width:min(560px,86vw);height:auto;margin:0 auto}
-.hero h1{font:400 clamp(28px,5.4vw,52px)/1.2 "Yuji Syuku",serif;margin:8px 0 6px}
-.hero h1 em{font-style:normal;color:var(--red);background:var(--paper);padding:0 .25em;border-radius:4px}
-.hero p{color:var(--mut);margin:0 auto 20px;max-width:620px}
-.cta{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:14px 28px;border-radius:999px;border:2px solid var(--gold);box-shadow:0 6px 18px #0006}
-.cta:hover{filter:brightness(1.1)}
-.free{display:block;font-size:13px;color:var(--mut);margin-top:10px}
-.girls{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(40px,6vw,70px);height:clamp(200px,34vw,420px)}
-.girls img{height:100%;width:auto;margin:0 -2.2%;filter:drop-shadow(0 8px 12px #0008)}
-.girls img:nth-child(3){height:108%;z-index:1}
-@media(max-width:640px){.girls img:nth-child(1),.girls img:nth-child(6){display:none}}
-</style>
-<header class="hero">
+<header class="hero"><div class="in">
+<div class="txt">
 <img class="logo" src="img/logo.webp" alt="花短冊" width="900" height="372">
-<h1>3人で遊ぶ花札。<em>赤短</em>は、一発勝ち。</h1>
-<p>短冊の役をそろえて、点数を競い合おう。ヒロイン・ヒーロー12人が、声と吹き出しで応援してくれます。</p>
+<h1><span>3人で遊ぶ花札。</span><span><em>赤短</em>は、一発勝ち。</span></h1>
+<p>短冊の役をそろえて競う、オリジナルルールの花札です。12人のキャラクターが、声と吹き出しで応援してくれます。</p>
 <a class="cta" href="https://play.google.com/store/apps/details?id=com.Hanatanzaku.Hanatanzaku_2_0">Google Play で遊ぶ</a>
-<span class="free">基本プレイ無料（一部アイテム課金・広告あり）／Android</span>
-<div class="girls" aria-hidden="true"><img src="img/rinka.webp" alt=""><img src="img/koharu.webp" alt=""><img src="img/hotaru.webp" alt=""><img src="img/mahoro.webp" alt=""><img src="img/suzume.webp" alt=""><img src="img/iroha.webp" alt=""></div>
-</header>
-
-<style>
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.feat div{background:var(--bg2);border:1px solid #d6ae5855;border-radius:16px;padding:22px}
-.feat h3{font:700 20px/1.3 "Shippori Mincho B1","Noto Serif JP",serif;margin:0 0 6px;color:var(--paper)}
-.feat p{margin:0;color:var(--mut)}
-.feat i{font-style:normal;display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:0 8px;margin-bottom:8px}
-</style>
-<section class="band"><div class="wrap">
-<h2>花短冊の3つの魅力</h2>
-<p class="lead">ほかの花札とはひと味ちがう、短冊が主役のルールです。</p>
-<div class="feat">
-<div><i>ルール</i><h3>赤短は、そろえた瞬間に一発勝ち</h3><p>青短・字短をそろえると、相手から500点ずつ。赤短がそろえばその場で勝負が決まるので、最後まで逆転のチャンスがあります。</p></div>
-<div><i>キャラクター</i><h3>12人の仲間と、それぞれの必殺技</h3><p>札を5回取るとゲージがたまり、1ゲームに1回だけ必殺技が使えます。12人それぞれに個性的な技、カットイン、ボイスがあります。</p></div>
-<div><i>モード</i><h3>CPU戦から、友だちとのオンライン対戦まで</h3><p>段位認定戦で段位を上げたり、鬼札モードで最強CPUと3局勝負したり。部屋を作れば、友だちと3人で対戦できます。</p></div>
+<span class="free">基本プレイ無料（一部アイテム課金・広告あり）／Android 9以上</span>
 </div>
-</div></section>
+<div class="cast" aria-hidden="true"><img src="img/rinka.webp" alt="" width="372" height="640"><img src="img/hotaru.webp" alt="" width="302" height="640"><img src="img/go.webp" alt="" width="410" height="640"></div>
+</div></header>
 
-<style>
-#movie .short{width:min(340px,100%);margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 10px 30px #0008;background:#000}
-#movie iframe{width:100%;height:100%;border:0;display:block}
-#movie .langs{text-align:center;margin-top:16px;font-size:14px;color:var(--mut)}
-#movie .langs a{margin:0 6px}
-</style>
-<section class="band" id="movie"><div class="wrap">
-<h2>ショート動画</h2>
-<p class="lead">1分で分かる「花短冊」。12人のキャラクターと必殺技を紹介します。</p>
-<div class="short"><iframe src="https://www.youtube-nocookie.com/embed/dUDgCF4xulA?rel=0" title="花短冊 ショート動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<p class="langs">ほかの言語：<a href="https://youtube.com/shorts/uVMHJoxxtWg" target="_blank" rel="noopener">English</a><a href="https://youtube.com/shorts/b8Cq44m2rhY" target="_blank" rel="noopener">한국어</a><a href="https://youtube.com/shorts/jY9_AMQe4EY" target="_blank" rel="noopener">简体中文</a><a href="https://youtube.com/shorts/0_8_wkpEXk4" target="_blank" rel="noopener">繁體中文</a></p>
-</div></section>
+<div class="now"><div class="wrap"><b>最新版 v2.23</b><p>札の絵柄が4種類から選べます。韓国語の表示とボイスにも対応。必殺技は1ゲームに2回使えます。<a href="blog/2026-12-27-v223.html">くわしく見る</a></p></div></div>
 
-<style>
-#rule{background:var(--paper) var(--seigaiha);color:#2a1f2e}
-#rule h2{color:#8e2041}#rule .lead{color:#6b5f6e}
-.steps{list-style:none;padding:0;margin:0 auto;max-width:820px;display:grid;gap:12px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid #e8ced6;border-radius:12px;padding:14px 16px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#8e2041;color:#fff;font:700 20px "Shippori Mincho B1","Noto Serif JP",serif}
-.steps b{display:block;font-size:17px}
-.modes{max-width:820px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.modes div{border-left:4px solid #8e2041;background:#fff;padding:10px 14px;border-radius:0 10px 10px 0}
-.modes b{color:#8e2041}
-</style>
-<section class="band" id="rule"><div class="wrap">
-<h2>遊び方</h2>
-<p class="lead">花札を知らなくても大丈夫。ゲームの中の遊び方ガイドで、すぐに遊べます。</p>
-<ol class="steps">
-<li><div><b>3人で、手札を1枚ずつ出す</b>場に同じ月の札があれば、2枚とも取れます。続けて山札を1枚めくります。</div></li>
-<li><div><b>持ち点1000点からスタート</b>取った札の点数で、得点を競い合います。</div></li>
-<li><div><b>青短・字短をそろえると、相手から500点ずつ</b>短冊の役が、勝負の流れを大きく変えます。</div></li>
-<li><div><b>赤短は、そろえた瞬間に一発勝ち</b>最後の1枚まで、逆転のチャンスがあります。</div></li>
+<main>
+<section class="band light" id="rule"><div class="wrap">
+<h2><span style="display:inline-block">短冊をそろえて、</span><span style="display:inline-block">流れをつかむ</span></h2>
+<p class="lead">持ち点は1000点。同じ月の札を合わせて取り、短冊の役をねらいます。</p>
+<ul class="rules">
+<li><h3>赤短は、一発勝ち</h3><p>そろえた瞬間に勝負が決まります。最後の1枚まで逆転のチャンスがあります。</p></li>
+<li><h3>青短で、500点ずつ</h3><p>そろえると、相手の2人から500点ずつもらえます。</p></li>
+<li><h3>字短でも、500点ずつ</h3><p>青短と同じく、相手の2人から500点ずつ。勝負の流れが大きく変わります。</p></li>
+</ul>
+<ol class="flow">
+<li><div><b>手札を1枚出す</b>場に同じ月の札があれば、2枚とも取れます。</div></li>
+<li><div><b>山札を1枚めくる</b>めくった札も、同じ月の札があれば取れます。</div></li>
+<li><div><b>取った札の点数で競う</b>花札を知らなくても、ゲームの中の遊び方ガイドですぐに遊べます。</div></li>
 </ol>
+</div></section>
+
+<section class="band" id="feature"><div class="wrap">
+<div class="row"><img src="img/journey.webp" alt="全国武者修行の画面。日本地図に12か国が並び、集めた星の数が表示されている" width="1280" height="716" loading="lazy"><div><h3>日本を旅する、全国武者修行</h3><p>12か国をめぐり、それぞれの国の姫と護衛に挑みます。勝って国を制覇し、★を集めましょう。</p></div></div>
+<div class="row r"><img src="img/skills.webp" alt="ヒロイン5人の立ち絵と必殺技の名前。鳳凰乱舞、姉御の号令、看板娘の大盛り、満月の夜、満点答案" width="1280" height="677" loading="lazy"><div><h3>必殺技は、1ゲームに2回</h3><p>札を5回取るとゲージがたまります。点が増える技を1回、有利にする技かお邪魔の技を1回使えます（全国武者修行では1回まで）。</p><p>スキルMAPで技を覚えて、3つまで編成。なかよし度が上がると「極」や「奥義」も使えます。</p></div></div>
+<div class="row"><img src="img/cpu.webp" alt="十級から鬼姫まで、12段階の強さのCPUキャラクター" width="1280" height="395" loading="lazy"><div><h3>イカサマなし、本気のCPU</h3><p>強さは十級から鬼姫まで12段階。見えている札だけで考えます。</p><p>相手の手札をのぞいたり、CPU同士で組んだり、山札をいじったりはしません。</p></div></div>
+<div class="row r"><img src="img/kotatsu.webp" alt="春・夏・秋・冬の飾りつけをした4つのこたつ部屋" width="1280" height="594" loading="lazy"><div><h3>四季を楽しむ、こたつ部屋</h3><p>こたつ、壁、掛け軸、置物を好きに組み合わせて、季節の部屋を作れます。</p></div></div>
+</div></section>
+
+<section class="band light" id="mode"><div class="wrap">
+<h2>ひとりでも、友だちとも</h2>
+<p class="lead">対局で花コインを賭けることはありません。持ち点を競って遊ぶゲームです。</p>
 <div class="modes">
-<div><b>段位認定戦</b><br>勝って段位を上げよう。段位が上がるほどCPUも強くなります。</div>
-<div><b>鬼札モード</b><br>場の好きな札を取れる「鬼札」が毎局手札に。最強CPU 2人と3局勝負。</div>
-<div><b>オンライン対戦</b><br>部屋を作って、友だちと3人で対戦。</div>
+<div><h3>段位認定戦</h3><p>CPUに勝って段位を上げよう。段位が上がるほど、相手も強くなります。</p></div>
+<div><h3>鬼札モード</h3><p>場の好きな札を取れる「鬼札」が毎局手札に入ります。最強CPU 2人と3局勝負。</p></div>
+<div><h3>オンライン対戦</h3><p>部屋を作って、友だちと3人で対戦。必殺技ありの部屋も選べます。</p></div>
+<div><h3>やりこみ要素</h3><p>毎日・毎週のミッション、37種類の称号、アバター作り、全国ランキング。</p></div>
 </div>
 </div></section>
 
-<style>
-.charas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.c{background:var(--bg2);border:1px solid #d6ae5844;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}
-.c img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:bottom;background:linear-gradient(#3d2a5c,#2f1f4a)}
-.c b{display:block;font:700 18px/1.3 "Shippori Mincho B1","Noto Serif JP",serif;margin-top:8px}
-.c small{display:block;color:var(--mut);font-size:13px}
-.c q{display:block;color:var(--pink);font-size:14px;margin:4px 8px 0;quotes:"「" "」"}
-.grp{font:400 24px "Yuji Syuku",serif;color:var(--gold);margin:30px 0 12px;text-align:center}
-</style>
 <section class="band" id="chara"><div class="wrap">
-<h2>キャラクター</h2>
-<p class="lead">選んだキャラクターごとに、対局の画面・札の裏・BGM・ボイスが変わります。</p>
-<div class="grp">ヒロイン</div>
-<div class="charas" id="heroines"></div>
-<div class="grp">ヒーロー</div>
-<div class="charas" id="heroes"></div>
+<h2>12人のキャラクター</h2>
+<p class="lead">選んだキャラクターごとに、対局の画面、札の裏、BGM、ボイスが変わります。</p>
+<h3 class="grp">ヒロイン</h3>
+<ul class="charas"><li class="c c-hotaru"><img src="img/hotaru.webp" alt="花園 ほたる" width="302" height="640" loading="lazy"><b>花園 ほたる</b><small>はなぞの ほたる</small><q>しとやかに、華やかに。</q><small>声：AivisSpeech（花音）</small></li>
+<li class="c c-rinka"><img src="img/rinka.webp" alt="霧島 凛花" width="372" height="640" loading="lazy"><b>霧島 凛花</b><small>きりしま りんか</small><q>凛として、勝負を正す。</q><small>声：AivisSpeech（AI Maid K1-3486）</small></li>
+<li class="c c-koharu"><img src="img/koharu.webp" alt="柚子町 こはる" width="339" height="640" loading="lazy"><b>柚子町 こはる</b><small>ゆずまち こはる</small><q>湯気と笑顔で、場をあっためる。</q><small>声：AivisSpeech（まい）</small></li>
+<li class="c c-mahoro"><img src="img/mahoro.webp" alt="月白 まほろ" width="400" height="640" loading="lazy"><b>月白 まほろ</b><small>つきしろ まほろ</small><q>月に寄せる、静かな勝機。</q><small>声：AivisSpeech（るな）</small></li>
+<li class="c c-suzume"><img src="img/suzume.webp" alt="青砥 すずめ" width="293" height="640" loading="lazy"><b>青砥 すずめ</b><small>あおと すずめ</small><q>知で積む、有利の一手。</q><small>声：AivisSpeech（桜音）</small></li>
+<li class="c c-iroha"><img src="img/iroha.webp" alt="紅音 いろは" width="403" height="640" loading="lazy"><b>紅音 いろは</b><small>くれない いろは</small><q>粋にキメて、流れを奪う。</q><small>声：AivisSpeech（まい）</small></li></ul>
+<h3 class="grp">ヒーロー</h3>
+<ul class="charas"><li class="c c-go"><img src="img/go.webp" alt="纏屋 豪" width="410" height="640" loading="lazy"><b>纏屋 豪</b><small>まといや ごう</small><q>燃える心で、場を沸かす。</q><small>声：AivisSpeech（阿井田茂）</small></li>
+<li class="c c-senri"><img src="img/senri.webp" alt="白石 千里" width="412" height="640" loading="lazy"><b>白石 千里</b><small>しらいし せんり</small><q>すべては、計算どおり。</q><small>声：AivisSpeech（らせつん）</small></li>
+<li class="c c-jiun"><img src="img/jiun.webp" alt="慈雲" width="341" height="640" loading="lazy"><b>慈雲</b><small>じうん</small><q>勝ち負けも、また縁。</q><small>声：AivisSpeech（阿井田茂）</small></li>
+<li class="c c-leon"><img src="img/leon.webp" alt="レオン・ハートレイ" width="382" height="640" loading="lazy"><b>レオン・ハートレイ</b><small>れおん・はーとれい</small><q>花札、ワンダフル！</q><small>声：AivisSpeech（kokuren）</small></li>
+<li class="c c-kagemaru"><img src="img/kagemaru.webp" alt="影丸" width="410" height="640" loading="lazy"><b>影丸</b><small>かげまる</small><q>…勝機は、影の中に。</q><small>声：AivisSpeech（阿井田茂）</small></li>
+<li class="c c-soemon"><img src="img/soemon.webp" alt="宗右衛門" width="377" height="640" loading="lazy"><b>宗右衛門</b><small>そうえもん</small><q>粋に遊んで、粋に勝つ。</q><small>声：AivisSpeech（ろてじん）</small></li></ul>
 </div></section>
 
-<style>
-#news{background:var(--bg2) var(--shippo)}
-.news{max-width:820px;margin:0 auto;list-style:none;padding:0}
-.news li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid #d6ae5833}
-.news time{color:var(--gold);font-weight:700}
-@media(max-width:520px){.news li{grid-template-columns:1fr;gap:2px}}
-</style>
+<section class="band light" id="movie"><div class="wrap">
+<div><h2>1分で分かる花短冊</h2><p>12人のキャラクターと必殺技を、ショート動画で紹介します。</p></div>
+<div><div class="short"><iframe src="https://www.youtube-nocookie.com/embed/dUDgCF4xulA?rel=0" title="花短冊 ショート動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<p class="langs"><a href="https://youtube.com/shorts/uVMHJoxxtWg" target="_blank" rel="noopener">English</a><a href="https://youtube.com/shorts/b8Cq44m2rhY" target="_blank" rel="noopener">한국어</a><a href="https://youtube.com/shorts/jY9_AMQe4EY" target="_blank" rel="noopener">简体中文</a><a href="https://youtube.com/shorts/0_8_wkpEXk4" target="_blank" rel="noopener">繁體中文</a></p></div>
+</div></section>
+
 <section class="band" id="news"><div class="wrap">
 <h2>お知らせ</h2>
 <ul class="news">
+<li><time datetime="2026-12-27">2026.12.27</time><div><b>最新版 v2.23 を配信中です</b><br>札の絵柄4種類、韓国語の表示とボイス、スキルMAPなどを楽しめます。<a href="blog/2026-12-27-v223.html">ブログで読む</a></div></li>
+<li><time datetime="2026-12-27">2026.12.27</time><div><b>公式サイトをリニューアルしました</b></div></li>
 <li><time datetime="2026-12-22">2026.12.22</time><div><b>YouTubeでショート動画を公開しました</b><br>1分で花短冊の魅力が分かる縦長の動画です。日本語・英語・韓国語・中国語（簡体字・繁体字）の5か国語で見られます。</div></li>
 <li><time datetime="2026-12-21">2026.12.21</time><div><b>バージョン2.18cを公開しました</b><br>ヒロイン・ヒーロー12人の絵を、立体感のある新しいタッチに描き直しました。「2回タップで出す」と「あなたの番です」の表示をなくし、札の出し方と対局の画面をすっきりさせました。</div></li>
 <li><time datetime="2026-12-19">2026.12.19</time><div><b>バージョン2.18を公開しました</b><br>CPUの戦略を見直し、強さを12段階にしました。ほたるの新しい衣装が登場。スマホでも見やすくしました。</div></li>
 <li><time datetime="2026-12-21">2026.12.21</time><div><b>公式サイトを公開しました</b></div></li>
 </ul>
-<p style="text-align:center;margin-top:20px"><a href="blog/">ブログで詳しく読む →</a></p>
+<p style="margin-top:22px"><a href="blog/">ブログの一覧へ</a></p>
 </div></section>
 
-<style>
-footer{padding:32px max(5vw,16px);text-align:center;color:var(--mut);font-size:14px;border-top:1px solid #d6ae5833}
-footer nav{position:static;background:none;border:0;backdrop-filter:none}
-footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
-</style>
+<section class="band end"><div class="wrap">
+<h2>お正月は、3人で花札を</h2>
+<p>日本語・英語・韓国語・中国語（簡体字・繁体字）で遊べます。</p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.Hanatanzaku.Hanatanzaku_2_0">Google Play で遊ぶ</a>
+</div></section>
+</main>
+
 <footer>
 <div class="links"><a href="blog/">ブログ</a><a href="privacy.html">プライバシーポリシー</a><a href="delete.html">アカウント・データの削除</a><a href="https://play.google.com/store/apps/details?id=com.Hanatanzaku.Hanatanzaku_2_0">Google Play</a></div>
 <div>運営：Hanatanzaku.K&amp;S　お問い合わせ：hanatanzaku.2.0@gmail.com</div>
 <div>© 2026 Hanatanzaku.K&amp;S</div>
 </footer>
-
-<script>
-{
-const H=[['hotaru','花園 ほたる','はなぞの ほたる','しとやかに、華やかに。','花音'],['rinka','霧島 凛花','きりしま りんか','凛として、勝負を正す。','AI Maid K1-3486'],['koharu','柚子町 こはる','ゆずまち こはる','湯気と笑顔で、場をあっためる。','まい'],['mahoro','月白 まほろ','つきしろ まほろ','月に寄せる、静かな勝機。','るな'],['suzume','青砥 すずめ','あおと すずめ','知で積む、有利の一手。','桜音'],['iroha','紅音 いろは','くれない いろは','粋にキメて、流れを奪う。','まい']];
-const M=[['go','纏屋 豪','まといや ごう','燃える心で、場を沸かす。','阿井田茂'],['senri','白石 千里','しらいし せんり','すべては、計算どおり。','らせつん'],['jiun','慈雲','じうん','勝ち負けも、また縁。','阿井田茂'],['leon','レオン・ハートレイ','れおん・はーとれい','花札、ワンダフル！','kokuren'],['kagemaru','影丸','かげまる','…勝機は、影の中に。','阿井田茂'],['soemon','宗右衛門','そうえもん','粋に遊んで、粋に勝つ。','ろてじん']];
-const card=([f,n,r,q,cv])=>`<div class="c"><img src="img/${f}.webp" alt="${n}" width="420" height="640"><b>${n}</b><small>${r}</small><q>${q}</q><small>声：AivisSpeech（${cv}）</small></div>`;
-document.getElementById('heroines').innerHTML=H.map(card).join('');
-document.getElementById('heroes').innerHTML=M.map(card).join('');
-}
-</script>
 </body>
 </html>
