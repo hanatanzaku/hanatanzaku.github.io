@@ -21,7 +21,7 @@ canvas{width:100%;height:100%;display:block;outline:none}
 <div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
 <div id="turn">スマホを縦にしてください</div>
-<script src="Build/9b7ebc709f4062ce8aba22ad0b036412.loader.js"></script>
+<script src="Build/513066fae9cdfc734c2131cd25be340a.loader.js"></script>
 <script>
 // 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
 ["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
@@ -29,12 +29,23 @@ canvas{width:100%;height:100%;display:block;outline:none}
   e.stopImmediatePropagation();
   if(t==="keydown"&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229)e.target.dispatchEvent(new Event("hana-ok"));
 },true);});
+// BGM。曲は流しながら読む。ブラウザの決まりで、最初に画面を押したときから鳴る
+var hanaBgm=(function(){
+  var a=null,on=false,want="",cur="";
+  function go(){if(!on||!want||document.hidden)return;
+    if(!a){a=new Audio();a.loop=true;try{if(navigator.audioSession)navigator.audioSession.type="ambient";}catch(e){}}
+    if(cur!==want){cur=want;a.src=want;}
+    var p=a.play();if(p&&p.catch)p.catch(function(){});}
+  ["pointerup","touchend","click"].forEach(function(t){window.addEventListener(t,function(){if(on&&(!a||a.paused))go();},true);});
+  document.addEventListener("visibilitychange",function(){if(!a)return;if(document.hidden)a.pause();else go();});
+  return function(url,v){want=url;on=v;if(v)go();else if(a)a.pause();};
+})();
 var msg=document.getElementById("msg");
 function fail(){msg.innerHTML="うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
 var config={
-  dataUrl:"Build/6c4f44c84192f758c01a8237b9e5d15e.data.unityweb",
-  frameworkUrl:"Build/e05bce9e1bc0fa9c209411484c066d09.framework.js.unityweb",
-  codeUrl:"Build/e54d6d9559cf8d0e64d93822c46b4b2d.wasm.unityweb",
+  dataUrl:"Build/dcbea7901f9edec848167c5de97b1178.data.unityweb",
+  frameworkUrl:"Build/dc94508d4852c7413e93e3f749c250ca.framework.js.unityweb",
+  codeUrl:"Build/623914674e80f7ca0b9544efece52d20.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",
   companyName:"Hanatanzaku.K_S",
   productName:"花短冊 ブラウザ版",
