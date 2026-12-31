@@ -16,12 +16,24 @@ canvas{width:100%;height:100%;display:block;outline:none}
 #turn{display:none;position:fixed;inset:0;background:#1a0f0c;align-items:center;justify-content:center;font-size:24px;z-index:9}
 @media (orientation:landscape) and (max-height:480px){#turn{display:flex}}
 </style>
+<script>
+// 遊んだ人数を数える（Firebase の Google アナリティクス）。名前や部屋番号は送らない。広告には使わない。手元で試すときは数えない
+var hanaLog=function(){};
+if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.hostname))(function(){
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js",new Date());
+  gtag("config","G-N8SR5014KD",{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+  hanaLog=function(n,m){gtag("event",n,{mode:m});};
+  var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-N8SR5014KD";document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
 <div id="turn">スマホを縦にしてください</div>
-<script src="Build/513066fae9cdfc734c2131cd25be340a.loader.js"></script>
+<script src="Build/0c55324e9d46a643b2c3076219f98668.loader.js"></script>
 <script>
 // 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
 ["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
@@ -43,9 +55,9 @@ var hanaBgm=(function(){
 var msg=document.getElementById("msg");
 function fail(){msg.innerHTML="うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
 var config={
-  dataUrl:"Build/dcbea7901f9edec848167c5de97b1178.data.unityweb",
-  frameworkUrl:"Build/dc94508d4852c7413e93e3f749c250ca.framework.js.unityweb",
-  codeUrl:"Build/623914674e80f7ca0b9544efece52d20.wasm.unityweb",
+  dataUrl:"Build/13e0e32d08fc0c94be09c9a3fb33c828.data.unityweb",
+  frameworkUrl:"Build/61f38ff6c9f6665b68def7da10a74d69.framework.js.unityweb",
+  codeUrl:"Build/8379e680a3cba21fc5e6a2d4955548df.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",
   companyName:"Hanatanzaku.K_S",
   productName:"花短冊 ブラウザ版",
