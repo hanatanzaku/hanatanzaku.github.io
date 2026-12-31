@@ -17,6 +17,16 @@ canvas{width:100%;height:100%;display:block;outline:none}
 @media (orientation:landscape) and (max-height:480px){#turn{display:flex}}
 </style>
 <script>
+// 言語。?lang=en（ja）→ 前に選んだもの → ブラウザの言語（日本語でなければ英語）
+var hanaEn=(function(){
+  var m=/[?&]lang=(ja|en)\b/.exec(location.search),v=m&&m[1];
+  try{if(!v)v=localStorage.getItem("hana_lang");}catch(e){}
+  if(!v)v=/^ja/i.test(navigator.language||"ja")?"ja":"en";
+  return v==="en";
+})();
+function hanaSetEn(en){hanaEn=en;try{localStorage.setItem("hana_lang",en?"en":"ja");}catch(e){}hanaPage();}
+function hanaPage(){document.documentElement.lang=hanaEn?"en":"ja";document.title=hanaEn?"Hanatanzaku | 3-player Hanafuda in your browser":"花短冊｜3人で遊ぶ花札（ブラウザ版）";
+  var t=document.getElementById("turn");if(t)t.textContent=hanaEn?"Please hold your phone upright":"スマホを縦にしてください";}
 // 遊んだ人数を数える（Firebase の Google アナリティクス）。名前や部屋番号は送らない。広告には使わない。手元で試すときは数えない
 var hanaLog=function(){};
 if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.hostname))(function(){
@@ -34,7 +44,7 @@ if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.ho
 <div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
 <div id="turn">スマホを縦にしてください</div>
-<script src="Build/0c55324e9d46a643b2c3076219f98668.loader.js"></script>
+<script src="Build/3a5a26434bde8ee48c39e5231d546c84.loader.js"></script>
 <script>
 // 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
 ["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
@@ -54,11 +64,12 @@ var hanaBgm=(function(){
   return function(url,v){want=url;on=v;if(v)go();else if(a)a.pause();};
 })();
 var msg=document.getElementById("msg");
-function fail(){msg.innerHTML="うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
+hanaPage();if(hanaEn)msg.textContent="Getting the cards ready…";
+function fail(){msg.innerHTML=hanaEn?"The game could not start.<br>If you opened this inside another app,<br>please try Safari or Chrome.":"うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
 var config={
-  dataUrl:"Build/13e0e32d08fc0c94be09c9a3fb33c828.data.unityweb",
-  frameworkUrl:"Build/61f38ff6c9f6665b68def7da10a74d69.framework.js.unityweb",
-  codeUrl:"Build/8379e680a3cba21fc5e6a2d4955548df.wasm.unityweb",
+  dataUrl:"Build/092d0b9f14c0299bd370e00995c0a768.data.unityweb",
+  frameworkUrl:"Build/014aae3b97be88815a74d100e938b42c.framework.js.unityweb",
+  codeUrl:"Build/eb9b710bdadc797b90f64aa11746d978.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",
   companyName:"Hanatanzaku.K_S",
   productName:"花短冊 ブラウザ版",
