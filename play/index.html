@@ -22,6 +22,7 @@ var hanaLog=function(){};
 if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.hostname))(function(){
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
+  gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
   gtag("js",new Date());
   gtag("config","G-N8SR5014KD",{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
   hanaLog=function(n,m){gtag("event",n,{mode:m});};
