@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>花短冊｜3人で遊ぶ花札（ブラウザ版）</title>
+<meta name="description" content="赤短をそろえたら一発勝ち。アプリなしで遊べる3人花札。">
+<style>
+html,body{margin:0;height:100%;background:#1a0f0c;overflow:hidden;font-family:serif;color:#fff5dc;touch-action:none;-webkit-user-select:none;user-select:none}
+#box{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;height:100vh;height:100dvh;max-width:calc(100vh*.66);max-width:calc(100dvh*.66)}
+canvas{width:100%;height:100%;display:block;outline:none}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#1a0f0c;text-align:center}
+#load h1{margin:0;font-size:44px;color:#ffd152;letter-spacing:.15em}
+#bar{width:62%;height:10px;border-radius:5px;background:#4a2c22;overflow:hidden}#bar i{display:block;height:100%;width:3%;background:#c42027}
+#turn{display:none;position:fixed;inset:0;background:#1a0f0c;align-items:center;justify-content:center;font-size:24px;z-index:9}
+@media (orientation:landscape) and (max-height:480px){#turn{display:flex}}
+</style>
+</head>
+<body>
+<div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
+<div id="turn">スマホを縦にしてください</div>
+<script src="Build/a64a026a951afd1ced1a2e27e7324e49.loader.js"></script>
+<script>
+// 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
+["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
+  if(!e.target||e.target.tagName!=="INPUT")return;
+  e.stopImmediatePropagation();
+  if(t==="keydown"&&e.key==="Enter"&&!e.isComposing&&e.keyCode!==229)e.target.dispatchEvent(new Event("hana-ok"));
+},true);});
+var msg=document.getElementById("msg");
+function fail(){msg.innerHTML="うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
+var config={
+  dataUrl:"Build/763cc0821cd3ab520622a4681d2706cf.data.unityweb",
+  frameworkUrl:"Build/2054dad8fedbbf0bab296d156e1c2b13.framework.js.unityweb",
+  codeUrl:"Build/091b414d681b17708d5ea8d22df506c9.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",
+  companyName:"Hanatanzaku.K_S",
+  productName:"花短冊 ブラウザ版",
+  productVersion:"0.1",
+  devicePixelRatio:Math.min(window.devicePixelRatio||1,2)
+};
+if(typeof createUnityInstance==="undefined")fail();
+else createUnityInstance(document.getElementById("unity-canvas"),config,function(p){document.querySelector("#bar i").style.width=(3+97*p)+"%";})
+ .then(function(){document.getElementById("load").style.display="none";}).catch(function(e){console.error(e);fail();});
+</script>
+</body>
+</html>
