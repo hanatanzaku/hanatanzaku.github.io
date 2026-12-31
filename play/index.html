@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>花短冊｜3人で遊ぶ花札（ブラウザ版）</title>
-<meta name="description" content="赤短をそろえたら一発勝ち。アプリなしで遊べる3人花札。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanatanzaku.github.io/play/">
 <meta property="og:site_name" content="花札・花短冊">
@@ -18,6 +17,7 @@
 <meta name="twitter:title" content="花短冊｜3人で打つ花札（ブラウザで今すぐ遊べる）">
 <meta name="twitter:description" content="インストール不要・無料。赤短をそろえたら一発勝ち。">
 <meta name="twitter:image" content="https://hanatanzaku.github.io/play/ogp.jpg">
+<meta name="description" content="赤短をそろえたら一発勝ち。アプリなしで遊べる3人花札。">
 <style>
 html,body{margin:0;height:100%;background:#1a0f0c;overflow:hidden;font-family:serif;color:#fff5dc;touch-action:none;-webkit-user-select:none;user-select:none}
 #box{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;height:100vh;height:100dvh;max-width:calc(100vh*.66);max-width:calc(100dvh*.66)}
@@ -56,7 +56,7 @@ if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.ho
 <div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
 <div id="turn">スマホを縦にしてください</div>
-<script src="Build/3a5a26434bde8ee48c39e5231d546c84.loader.js"></script>
+<script src="Build/9ae4e9deb6c3a749cbf24a38738f92ee.loader.js"></script>
 <script>
 // 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
 ["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
@@ -79,9 +79,9 @@ var msg=document.getElementById("msg");
 hanaPage();if(hanaEn)msg.textContent="Getting the cards ready…";
 function fail(){msg.innerHTML=hanaEn?"The game could not start.<br>If you opened this inside another app,<br>please try Safari or Chrome.":"うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
 var config={
-  dataUrl:"Build/092d0b9f14c0299bd370e00995c0a768.data.unityweb",
-  frameworkUrl:"Build/014aae3b97be88815a74d100e938b42c.framework.js.unityweb",
-  codeUrl:"Build/eb9b710bdadc797b90f64aa11746d978.wasm.unityweb",
+  dataUrl:"Build/02ba4de46b140e998ede9a3d6e583765.data.unityweb",
+  frameworkUrl:"Build/11d2aed81c03024c5a783dde95cfd0a4.framework.js.unityweb",
+  codeUrl:"Build/4c9a89a3ecf24d9e55cd9b91f1eaeae8.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",
   companyName:"Hanatanzaku.K_S",
   productName:"花短冊 ブラウザ版",
