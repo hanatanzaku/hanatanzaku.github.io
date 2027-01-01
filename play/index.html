@@ -56,7 +56,7 @@ if(/^https:$/.test(location.protocol)&&!/^(localhost|127\.|\[)/.test(location.ho
 <div id="box"><canvas id="unity-canvas" tabindex="-1"></canvas>
 <div id="load"><h1>花短冊</h1><div id="msg">札を用意しています…</div><div id="bar"><i></i></div></div></div>
 <div id="turn">スマホを縦にしてください</div>
-<script src="Build/9ae4e9deb6c3a749cbf24a38738f92ee.loader.js"></script>
+<script src="Build/096b2fcc7bbda67b4121bd3559a2f215.loader.js"></script>
 <script>
 // 名前の入力欄に文字を打てるように、欄の中のキーはUnityに渡さない（Unityより先に登録する）
 ["keydown","keyup","keypress"].forEach(function(t){window.addEventListener(t,function(e){
@@ -79,9 +79,9 @@ var msg=document.getElementById("msg");
 hanaPage();if(hanaEn)msg.textContent="Getting the cards ready…";
 function fail(){msg.innerHTML=hanaEn?"The game could not start.<br>If you opened this inside another app,<br>please try Safari or Chrome.":"うまく開けませんでした。<br>LINEなどの中で開いているときは、<br>SafariかChromeで開いてみてください。";}
 var config={
-  dataUrl:"Build/02ba4de46b140e998ede9a3d6e583765.data.unityweb",
-  frameworkUrl:"Build/11d2aed81c03024c5a783dde95cfd0a4.framework.js.unityweb",
-  codeUrl:"Build/4c9a89a3ecf24d9e55cd9b91f1eaeae8.wasm.unityweb",
+  dataUrl:"Build/d6325c63d576728a9f3968a80e9857c1.data.unityweb",
+  frameworkUrl:"Build/1d580b067e213742e4648995df1c0304.framework.js.unityweb",
+  codeUrl:"Build/c7a031a39b27f501e4399a98bbe275f9.wasm.unityweb",
   streamingAssetsUrl:"StreamingAssets",
   companyName:"Hanatanzaku.K_S",
   productName:"花短冊 ブラウザ版",
